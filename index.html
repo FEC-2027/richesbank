@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Shopping Race Bank</title><style>[hidden]{display:none!important}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Riches Bank"><title>Riches Bank</title><style>[hidden]{display:none!important}</style></head><body>
 <style>
 /* Layout: the main bank screen (four team cards, an all-teams bar, tools, log), a send-money dialog, and a full-screen show overlay for the end-of-game podium. */
 :root{
@@ -82,6 +82,49 @@ button{border-width:3px;box-shadow:3px 3px 0 var(--black)}
 .dbox{max-height:96vh;overflow:auto}
 #log{overflow:auto;flex:1;min-height:0}
 @media (max-width:560px) and (orientation:portrait){.grid{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}.card{padding:4px 8px;gap:3px}.card h3{font-size:clamp(11px,3.8vw,16px)}.chead{height:24px}.sm{font-size:clamp(9px,2.6vw,11px);padding:3px 8px}.balrow{min-height:34px}.ctl{height:clamp(30px,4.8vh,42px)}.ctl input{font-size:14px}.hb{font-size:clamp(10px,3vw,14px)}.all{padding:4px 8px}h1{font-size:clamp(12px,3.4vw,20px);white-space:nowrap}.bal{font-size:clamp(20px,min(9vw,6.5vh),44px)}.hb{width:clamp(110px,34vw,160px)}.pm{width:clamp(44px,13vw,70px)}.tools button{font-size:clamp(9px,2.6vw,13px)}}
+/* ---- RICHES BANK look: bright 16-bit sky, chunky purple outlines, striped lavender panels ---- */
+:root{--black:#2a1558;--text:#2a1558;--btn:#6b4fd6;--ok:#2fd47f;--bad:#ff4d6d;--paper:#f1ecff;--paper2:#e2d8ff;--cream:#fff3c4;--tb:clamp(14px,3vh,28px);color-scheme:light}
+body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2aabff 0%,#7fd6ff 40%,#cdbdf2 78%,#fbd5e8 100%);color:var(--text);padding-top:calc(var(--tb) + clamp(6px,1.2vh,12px))}
+body::after{display:none}
+.w{flex:1;min-height:0;height:auto}
+.topbar{--c:min(6.25vw,64px);position:fixed;top:0;left:0;right:0;height:var(--tb);z-index:5;background:repeating-linear-gradient(90deg,#1d2f6b 0 var(--c),#f6efdc var(--c) calc(var(--c)*2));border-bottom:clamp(3px,.8vh,6px) solid #fdb927;box-shadow:0 3px 0 var(--black)}
+.banner{flex:none;position:relative;height:clamp(40px,10.5vh,100px);border:4px solid var(--black);border-radius:6px;background:linear-gradient(#ffb52e,#ffd23f 55%,#ffb52e);box-shadow:inset 0 0 0 3px var(--cream),0 5px 0 var(--black);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 6px 4px}
+.banner::after{content:'';position:absolute;left:7px;right:7px;bottom:6px;height:clamp(3px,.8vh,7px);background:linear-gradient(90deg,#ff4d6d 0 16.66%,#ff9a3c 16.66% 33.33%,#ffe03d 33.33% 50%,#2fd47f 50% 66.66%,#2ba8ff 66.66% 83.33%,#a259ff 83.33%)}
+.banner svg{height:74%;width:auto;max-width:92%;margin-bottom:clamp(2px,.8vh,8px)}
+.st{position:absolute;width:clamp(8px,2.2vh,18px);aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,14px);margin:4px 6px 8px;padding:clamp(12px,2.6vh,26px) clamp(12px,2.2vw,26px);border:4px solid var(--black);border-radius:14px;
+ background:
+  radial-gradient(circle,#ffd93b 0 3px,var(--black) 3.5px 5.5px,transparent 6px) left 4px top 4px/14px 14px no-repeat,
+  radial-gradient(circle,#ffd93b 0 3px,var(--black) 3.5px 5.5px,transparent 6px) right 4px top 4px/14px 14px no-repeat,
+  radial-gradient(circle,#ffd93b 0 3px,var(--black) 3.5px 5.5px,transparent 6px) left 4px bottom 4px/14px 14px no-repeat,
+  radial-gradient(circle,#ffd93b 0 3px,var(--black) 3.5px 5.5px,transparent 6px) right 4px bottom 4px/14px 14px no-repeat,
+  repeating-linear-gradient(135deg,var(--paper) 0 10px,var(--paper2) 10px 20px);
+ box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--black),0 7px 0 6px var(--black)}
+button{border-radius:10px;box-shadow:0 4px 0 var(--black)}
+button:active{transform:translateY(4px);box-shadow:none}
+.card{border-radius:12px;box-shadow:0 5px 0 var(--black)}
+.card h3{color:#fff;text-shadow:-2px 0 var(--black),2px 0 var(--black),0 -2px var(--black),0 2px var(--black),2px 2px 0 var(--black),-2px -2px 0 var(--black),2px -2px 0 var(--black),-2px 2px 0 var(--black)}
+.all{background:var(--cream);color:var(--text)}
+.all h3{color:var(--text);text-shadow:none}
+.bal{background:repeating-linear-gradient(135deg,#fff 0 8px,#ece4ff 8px 16px);color:var(--text);border:3px solid var(--black);border-radius:8px;text-shadow:none}
+input[type=text],input[type=number]{background:#fff;color:var(--text);border:3px solid var(--black);border-radius:8px}
+input::placeholder{color:#9a8bd0}
+.ctl input{padding:0 8px}
+.pm{text-shadow:2px 2px 0 var(--black)}
+.hb{background:#fff56a;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.hb::before{display:none;content:'';width:clamp(12px,3.2vh,26px);height:clamp(12px,3.2vh,26px);background:var(--coin) center/contain no-repeat;image-rendering:pixelated;flex:none}
+.sm{background:var(--btn);color:#fff}
+.tools button{text-shadow:none}
+.dlg{background:#2a1558cc}
+.dbox{background:repeating-linear-gradient(135deg,var(--paper) 0 10px,var(--paper2) 10px 20px);color:var(--text);border:4px solid var(--black);border-radius:14px;box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--black),0 8px 0 6px var(--black)}
+.stitle{color:var(--text);text-shadow:none}
+.err{color:#c0143c}
+.li{border-bottom-color:#b6a6f0}
+h3.lh{color:var(--text)}
+.tbtns button{text-shadow:2px 2px 0 var(--black);color:#fff}
+.podwrap{color:#f4f4f4}
+@media (min-height:880px) and (min-width:900px){.hb::before{display:block}}
+@media (max-width:560px) and (orientation:portrait){.hb::before{display:block}.hb{flex-direction:row;gap:6px}.stage{padding:12px 10px}}
 /* show overlay */
 .podwrap{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 3vw 4vh;overflow:hidden}
 .podwrap.on{display:flex}
@@ -126,15 +169,17 @@ button{border-width:3px;box-shadow:3px 3px 0 var(--black)}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
 </style>
 
+<div class="topbar"></div>
 <div class="w">
-  <h1>&#9733; SHOPPING RACE BANK &#9733;</h1>
-  <div class="grid" id="cards"></div>
+  <div class="banner" id="banner" role="img" aria-label="RICHES BANK"></div>
+  <div class="stage"><div class="grid" id="cards"></div>
   <div class="card all"><h3>ALL TEAMS</h3>
-    <div class="ctl"><input id="in-all" type="number" inputmode="numeric" placeholder="AMOUNT"><button class="pm plus" data-t="all" data-s="1" type="button">+</button><button class="pm minus" data-t="all" data-s="-1" type="button">-</button></div></div>
+    <div class="ctl"><input id="in-all" type="number" inputmode="numeric" placeholder="AMOUNT"><button class="pm plus" data-t="all" data-s="1" type="button">+</button><button class="pm minus" data-t="all" data-s="-1" type="button">-</button></div></div></div>
   <div class="tools">
     <button type="button" id="undo" style="background:#ff851b">UNDO LAST</button>
     <button type="button" id="hideAll"></button>
     <button type="button" id="logb">SHOW LOG</button>
+    <button type="button" id="fs" style="background:#2ba8ff">FULL SCREEN</button>
     <button type="button" id="end" style="background:var(--gold);color:#000">END GAME</button>
     <button type="button" id="reset" style="background:#85144b">RESET GAME</button>
     <label class="mute" for="mute"><input type="checkbox" id="mute"> Mute</label>
@@ -145,7 +190,7 @@ button{border-width:3px;box-shadow:3px 3px 0 var(--black)}
 <div id="logdlg" class="dlg"><div class="dbox" style="max-width:640px;height:80vh;display:flex;flex-direction:column;overflow:hidden">
   <h3 class="lh" style="margin:0 0 10px">TRANSACTION LOG</h3>
   <div id="log"></div>
-  <div class="drow" style="margin-top:12px;flex:none"><button type="button" id="logc" style="background:var(--btn)">HIDE LOG</button></div>
+  <div class="drow" style="margin-top:12px;flex:none"><button type="button" id="bk" style="background:var(--gold);color:#000">SAVE BACKUP</button><button type="button" id="rs" style="background:var(--btn)">RESTORE</button><button type="button" id="logc" style="background:var(--btn)">HIDE LOG</button></div><input type="file" id="rsf" accept=".json,application/json" hidden>
 </div></div>
 
 <div id="dlg" class="dlg"><div class="dbox"><div id="dtext"></div><div class="drow"><button type="button" id="dno" style="background:var(--btn)">CANCEL</button><button type="button" id="dok" style="background:var(--ok);color:#000">OK</button></div></div></div>
@@ -178,7 +223,7 @@ button{border-width:3px;box-shadow:3px 3px 0 var(--black)}
 <script>
 var DS='<span class="ds">S</span>';
 var TEAMS=[
-  {id:'pound',name:'POUND',sym:'(&pound;)',color:'#3b82f6'},
+  {id:'pound',name:'POUNDS',sym:'(&pound;)',color:'#3b82f6'},
   {id:'sgd',name:'BUCKS',sym:'($)',color:'#e0a800'},
   {id:'usd',name:'DOLLARS',sym:'(S$)',color:'#22a559'},
   {id:'yen',name:'YEN',sym:'(&yen;)',color:'#e5484d'}
@@ -191,13 +236,15 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp
 
 /* ---- state: kept in this browser so a refresh never loses the scores ---- */
 function fresh(){var b={};TEAMS.forEach(function(t){b[t.id]=START});return {bal:b,hist:[],log:[],next:1,hid:{}}}
-function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.bal){TEAMS.forEach(function(t){if(typeof o.bal[t.id]!=='number')o.bal[t.id]=START});o.hist=o.hist||[];o.log=o.log||[];o.next=o.next||1;o.hid=o.hid||{};return o}}}catch(e){}return fresh()}
+function read1(k){try{var r=localStorage.getItem(k);if(!r)return null;var o=JSON.parse(r);return (o&&o.bal)?o:null}catch(e){return null}}
+function clean(o){TEAMS.forEach(function(t){if(typeof o.bal[t.id]!=='number')o.bal[t.id]=START});o.hist=o.hist||[];o.log=o.log||[];o.next=o.next||1;o.hid=o.hid||{};o.ts=o.ts||0;return o}
+function load(){var a=read1(KEY),b=read1(KEY+'-b'),o=a&&b?((b.ts||0)>(a.ts||0)?b:a):(a||b);return o?clean(o):fresh()}
 var S=load(),built=false,askCb=null,saveOK=true;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(saveOK){saveOK=false;msg('WARNING: SCORES CANNOT BE SAVED ON THIS DEVICE. DO NOT REFRESH THE PAGE.',true)}}}
+function save(){S.ts=Date.now();try{var j=JSON.stringify(S);localStorage.setItem(KEY,j);localStorage.setItem(KEY+'-b',j)}catch(e){if(saveOK){saveOK=false;msg('WARNING: SCORES CANNOT BE SAVED ON THIS DEVICE. DO NOT REFRESH THE PAGE.',true)}}}
 function tm(id){return TEAMS.filter(function(t){return t.id===id})[0]}
 function nm(id){return id==='bank'?'BANK':tm(id).name}
 function allHidden(){return TEAMS.every(function(t){return S.hid[t.id]})}
-function msg(t,bad){var m=$('msg');m.style.color=bad?'#ff6b6b':'#7fdbff';m.textContent=t||''}
+function msg(t,bad){var m=$('msg');m.style.color=bad?'#c0143c':'#2a1558';m.textContent=t||''}
 
 /* ---- generic confirm dialog ---- */
 function ask(text,ok,cb){$('dtext').textContent=text;$('dok').textContent=ok;askCb=cb;$('dlg').classList.add('on')}
@@ -215,7 +262,7 @@ function render(){
      +'<button class="pm minus" data-t="'+t.id+'" data-s="-1" type="button">-</button></div></div>'});
     $('cards').innerHTML=c}
   TEAMS.forEach(function(t){var el=$('bal-'+t.id),txt=S.hid[t.id]?'???':fmt(S.bal[t.id]);
-    if(el.textContent!==txt){el.textContent=txt;el.style.color='#fff';setTimeout(function(){el.style.color=''},350)}
+    if(el.textContent!==txt){el.textContent=txt;el.style.color='#ff4d6d';setTimeout(function(){el.style.color=''},350)}
     $('hb-'+t.id).textContent=S.hid[t.id]?'SHOW CREDIT':'HIDE CREDIT'});
   $('hideAll').textContent=allHidden()?'SHOW ALL CREDITS':'HIDE ALL CREDITS';
   var h='';S.log.slice(-60).reverse().forEach(function(x){var d=new Date(x.t);
@@ -282,6 +329,30 @@ function compute(){
 $('logb').addEventListener('click',function(){$('logdlg').classList.add('on')});
 $('logc').addEventListener('click',function(){$('logdlg').classList.remove('on')});
 $('logdlg').addEventListener('click',function(e){if(e.target===$('logdlg'))$('logdlg').classList.remove('on')});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+try{window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()})}catch(e){}
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+$('bk').addEventListener('click',function(){try{var d=new Date(),p=function(n){return ('0'+n).slice(-2)},nmf='shopping-race-backup-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.json';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=nmf;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);msg('BACKUP FILE SAVED')}catch(e){msg('BACKUP FAILED',true)}});
+$('rs').addEventListener('click',function(){$('rsf').value='';$('rsf').click()});
+$('rsf').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.bal)throw 0;o=clean(o);$('logdlg').classList.remove('on');
+  ask('RESTORE SCORES FROM THIS BACKUP?\n\nThis replaces the current scores.','RESTORE',function(){S=o;save();msg('BACKUP RESTORED');render()})}catch(e){msg('THAT IS NOT A VALID BACKUP FILE',true)}};r.readAsText(f)});
+(function(){var G={R:['11110','10001','10001','11110','10100','10010','10001'],I:['11111','00100','00100','00100','00100','00100','11111'],C:['01111','10000','10000','10000','10000','10000','01111'],H:['10001','10001','10001','11111','10001','10001','10001'],E:['11111','10000','10000','11110','10000','10000','11111'],S:['01111','10000','10000','01110','00001','00001','11110'],B:['11110','10001','10001','11110','10001','10001','11110'],A:['01110','10001','10001','11111','10001','10001','10001'],N:['10001','11001','10101','10101','10011','10001','10001'],K:['10001','10010','10100','11000','10100','10010','10001']};
+ var txt='RICHES BANK',x=0,cells=[];for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);if(ch===' '){x+=6;continue}var g=G[ch];for(var r=0;r<7;r++)for(var c=0;c<5;c++)if(g[r].charAt(c)==='1')cells.push([x+c,r]);x+=8.2}
+ var W=x-3.2,sh='',ol='',fl='';cells.forEach(function(p){sh+='<rect x="'+(p[0]+0.55)+'" y="'+(p[1]+0.55)+'" width="1" height="1"/>';ol+='<rect x="'+p[0]+'" y="'+p[1]+'" width="1" height="1"/>';fl+='<rect x="'+p[0]+'" y="'+p[1]+'" width="1.02" height="1.02"/>'});
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.3 -1.3 '+(W+3.2)+' 10.2" shape-rendering="crispEdges"><g fill="#fff8d6" stroke="#fff8d6" stroke-width="1.5" transform="translate(.35 .35)">'+sh+'</g><g fill="#000" stroke="#000" stroke-width="1.5">'+ol+'</g><g fill="#4a1fb5" stroke="#4a1fb5" stroke-width="0.45">'+fl+'</g></svg>';
+ var b=document.getElementById('banner');b.innerHTML=svg+'<i class="st" style="left:3%;top:14%"></i><i class="st" style="right:4%;top:10%;background:#fff56a"></i><i class="st" style="right:9%;bottom:30%;width:clamp(6px,1.4vh,11px)"></i><i class="st" style="left:9%;bottom:24%;background:#fff56a;width:clamp(6px,1.4vh,11px)"></i>'})();
+(function(){var el=document.documentElement,b=$('fs');
+ function cur(){return document.fullscreenElement||document.webkitFullscreenElement}
+ function can(){return !!(el.requestFullscreen||el.webkitRequestFullscreen)}
+ var standalone=false;try{standalone=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}catch(e){}
+ if(standalone){b.style.display='none';return}
+ function lab(){b.textContent=cur()?'EXIT FULL SCREEN':'FULL SCREEN'}
+ b.addEventListener('click',function(){
+  if(!can()){msg('FULL SCREEN IS NOT AVAILABLE HERE. IN SAFARI TAP SHARE, THEN ADD TO HOME SCREEN, AND OPEN IT FROM THE ICON.',true);return}
+  try{if(cur()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+   else{var p=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(p&&p.catch)p.catch(function(){msg('FULL SCREEN WAS BLOCKED BY THE BROWSER',true)})}}catch(e){msg('FULL SCREEN WAS BLOCKED BY THE BROWSER',true)}});
+ document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab);lab()})();
 render();
 
 var podT=[],podI=[];

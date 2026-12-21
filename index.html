@@ -167,6 +167,23 @@ h3.lh{color:var(--text)}
 @keyframes boom{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
 .podbtns{display:flex;gap:12px;margin-top:3vh;position:relative;z-index:3}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
+/* ---- end-game show: same RICHES BANK sky look ---- */
+.podwrap{background:linear-gradient(180deg,#2aabff 0%,#7fd6ff 40%,#cdbdf2 78%,#fbd5e8 100%);padding-top:calc(var(--tb) + 6px)}
+.podwrap::before{content:'';position:absolute;top:0;left:0;right:0;height:var(--tb);--c:min(6.25vw,64px);background:repeating-linear-gradient(90deg,#1d2f6b 0 var(--c),#f6efdc var(--c) calc(var(--c)*2));border-bottom:clamp(3px,.8vh,6px) solid #fdb927;box-shadow:0 3px 0 var(--black);z-index:1}
+.podwrap h2{top:calc(var(--tb) + clamp(8px,2vh,20px));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:94vw;animation:none;padding:clamp(4px,1vh,10px) clamp(14px,3vw,36px);font-size:clamp(16px,4.4vw,46px);color:#4a1fb5;text-shadow:-2px 0 #000,2px 0 #000,0 -2px #000,0 2px #000,2px 2px #000,-2px -2px #000,2px -2px #000,-2px 2px #000;background:linear-gradient(#ffb52e,#ffd23f 55%,#ffb52e);border:4px solid #000;border-radius:6px;box-shadow:inset 0 0 0 3px var(--cream),0 5px 0 var(--black);z-index:3}
+.akick{color:#fff;text-shadow:-2px 0 #000,2px 0 #000,0 -2px #000,0 2px #000,2px 2px #000,-2px -2px #000,2px -2px #000,-2px 2px #000;letter-spacing:3px}
+.atitle{color:#4a1fb5;text-shadow:-3px 0 #000,3px 0 #000,0 -3px #000,0 3px #000,3px 3px #000,-3px -3px #000,3px -3px #000,-3px 3px #000,6px 6px 0 #fff8d6}
+.ann.rolling .atitle{color:#4a1fb5}
+.aname{border-color:#000;border-radius:10px;box-shadow:0 8px 0 #000;text-shadow:-2px 0 #000,2px 0 #000,0 -2px #000,0 2px #000,2px 2px #000,-2px -2px #000,2px -2px #000,-2px 2px #000;color:#fff}
+.pname{color:#fff;text-shadow:-2px 0 #000,2px 0 #000,0 -2px #000,0 2px #000,2px 2px #000,-2px -2px #000,2px -2px #000,-2px 2px #000}
+.pbal{background:repeating-linear-gradient(135deg,#fff 0 8px,#ece4ff 8px 16px);color:var(--text);border:3px solid #000;border-radius:8px;text-shadow:none}
+.pblock{border-color:#000;border-radius:8px 8px 0 0;box-shadow:0 6px 0 #000}
+.podbtns{margin-bottom:0}
+.podwrap h2{text-align:center;white-space:normal}
+.h1l{font-size:clamp(16px,min(4.4vw,6vh),46px)}
+.h2l{font-size:clamp(10px,min(2.1vw,3vh),22px);margin-top:.5vh;color:#2a1558;text-shadow:none;letter-spacing:1px;line-height:1.25}
+.h2l b{color:#d6264f}
+.h3l{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP","Meiryo",sans-serif;font-size:clamp(10px,min(2.3vw,3vh),22px);margin-top:.5vh;color:#2a1558;text-shadow:none;white-space:nowrap;letter-spacing:0;text-transform:none}
 </style>
 
 <div class="topbar"></div>
@@ -215,7 +232,7 @@ h3.lh{color:var(--text)}
 </div></div>
 
 <div id="pod" class="podwrap" aria-live="polite">
-  <h2>&#9733; GOOD JOB, EVERYONE! &#9733;</h2>
+  <h2 id="hd">&#9733; GOOD JOB, EVERYONE! &#9733;</h2>
   <div id="podbody"></div>
   <div class="podbtns"><button type="button" id="replay">REPLAY</button><button type="button" id="close">BACK TO GAME</button></div>
 </div>
@@ -410,7 +427,7 @@ function tadah(){try{var A=audio();if(!A)return;var t=A.currentTime;
   g.gain.setValueAtTime(0.0001,t+s);g.gain.linearRampToValueAtTime(vol,t+s+0.02);g.gain.setValueAtTime(vol,t+s+L*0.7);g.gain.exponentialRampToValueAtTime(0.001,t+s+L);o.start(t+s);o.stop(t+s+L+0.03)}
  note(392,0,0.14,'sawtooth',0.1);note(523,0.16,0.14,'sawtooth',0.1);
  [523,659,784,1047].forEach(function(hz){note(hz,0.34,1.6,'sawtooth',0.07)});note(131,0.34,1.6,'square',0.08);note(262,0.34,1.6,'square',0.05)}catch(e){}}
-function podiumHTML(p,showBal){var hts=[48,36,26,17],dl=[3.0,2.1,1.2,0.3],order=[3,2,1,0],h='<div class="pod">';
+function podiumHTML(p,showBal){var hts=[37,28,20,13],dl=[3.0,2.1,1.2,0.3],order=[3,2,1,0],h='<div class="pod">';
  order.forEach(function(i){var x=p[i];if(!x)return;var d=dl[i];
   h+='<div class="pcol'+(i===0?' win':'')+'"><div class="plabel" style="animation-delay:'+(d+0.7)+'s"><div class="pname">'+tn(x.name)+' '+x.sym+'</div>'+(showBal?'<div class="pbal">'+fmt(x.balance)+'</div>':'')+'</div><div class="pblock" style="height:'+hts[i]+'vh;background-color:'+x.color+';animation-delay:'+d+'s"></div></div>'});
  return h+'</div>'+rain(4,false,14)+twinkles()}
@@ -420,12 +437,15 @@ function applause(sec,vol){try{var A=audio();if(!A||sec<=0)return;var t0=A.curre
  for(var i=0;i<n;i++){var tt=Math.random()*sec,env=Math.min(1,tt/0.9)*Math.min(1,(sec-tt)/1.2);if(env<=0)continue;
   var s=A.createBufferSource();s.buffer=applause.b;s.playbackRate.value=0.7+Math.random()*0.9;var f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=1200+Math.random()*2200;f.Q.value=0.8;
   var g=A.createGain();g.gain.value=(vol||1)*0.28*env*(0.5+Math.random()*0.5);s.connect(f);f.connect(g);g.connect(A.destination);s.start(t0+tt)}}catch(e){}}
+var HEAD0='&#9733; GOOD JOB, EVERYONE! &#9733;';
+var HEAD1='<div class="h1l">GOOD JOB, EVERYONE!</div><div class="h2l">I HOPE YOU ALL FEEL <b>RICH</b> IN <b>HAPPINESS</b> TODAY!</div><div class="h3l">今日はみんな、楽しさで大金持ちになれたかな！？</div>';
+function setHead(last){var h=document.getElementById('hd');if(h)h.innerHTML=last?HEAD1:HEAD0}
 function runShow(p,getP,showBal,K,done){var body=document.getElementById('podbody'),t=0;
  function at(ms,fn){podT.push(setTimeout(fn,ms))}
  var spk='<div class="adr"><i class="spk"></i><i class="spk"></i><i class="spk"></i><i class="spk"></i><i class="spk"></i></div>';
  /* 1. a round of applause before any result */
  var intro=6000*K;
- at(0,function(){body.innerHTML='<div class="ann clap">'+spk+'<div class="akick" style="visibility:hidden">THE RESULTS ARE IN...</div></div>';applause(intro/1000,1)});
+ at(0,function(){setHead(false);body.innerHTML='<div class="ann clap">'+spk+'<div class="akick" style="visibility:hidden">THE RESULTS ARE IN...</div></div>';applause(intro/1000,1)});
  at(4300*K,function(){var k=body.querySelector('.akick');if(k){k.style.visibility='visible';k.className='akick on'}});
  t=intro+800*K;
  /* 2. one team at a time: a quiet beat, a long drumroll, the reveal, then applause */
@@ -437,7 +457,7 @@ function runShow(p,getP,showBal,K,done){var body=document.getElementById('podbod
    n.innerHTML=tn(x.name)+' '+x.sym;n.style.background=x.color;n.className='aname show';tadah();burst()});
   at(s+pre+roll+1500*K,function(){applause(Math.max(0.8,(hold-1500*K)/1000),j===3?1.2:0.9)});
   t=s+pre+roll+hold});
- at(t,function(){body.innerHTML=podiumHTML(getP(),showBal);if(done)done()})}
+ at(t,function(){setHead(true);body.innerHTML=podiumHTML(getP(),showBal);if(done)done()})}
 function play(){stopShow();var K=1;
   $('pod').classList.add('on');$('podbody').innerHTML='';runShow(compute(),compute,true,K)}
 $('replay').addEventListener('click',play);

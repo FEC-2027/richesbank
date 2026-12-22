@@ -255,6 +255,7 @@ h3.lh{color:var(--text)}
   <div class="stage"><div class="grid" id="cards"></div>
   <div class="card all"><h3>ALL TEAMS</h3>
     <div class="ctl"><input id="in-all" type="number" inputmode="numeric" placeholder="AMOUNT"><button class="pm plus" data-t="all" data-s="1" type="button">+</button><button class="pm minus" data-t="all" data-s="-1" type="button">-</button></div></div></div>
+  <button type="button" class="exitb" id="exitbank">EXIT BANK</button>
   <div class="tools">
     <button type="button" id="undo" style="background:#ff851b">UNDO LAST</button>
     <button type="button" id="hideAll"></button>
@@ -273,7 +274,7 @@ h3.lh{color:var(--text)}
   <div class="drow" style="margin-top:12px;flex:none"><button type="button" id="bk" style="background:var(--gold);color:#000">SAVE BACKUP</button><button type="button" id="rs" style="background:var(--btn)">RESTORE</button><button type="button" id="logc" style="background:var(--btn)">HIDE LOG</button></div><input type="file" id="rsf" accept=".json,application/json" hidden>
 </div></div>
 
-<div id="wel" class="wel" role="dialog" aria-label="RAGS to R I C H ES">
+<div id="wel" class="wel" role="dialog" aria-label="Rags to R I C H E S">
   <div class="town" id="town" aria-hidden="true"></div>
   <div class="wtop"><div class="wsign">WELCOME TO RICHES BANK</div></div>
   <div class="bwrap"><div class="bank" id="bankfront">
@@ -461,6 +462,13 @@ $('enter').addEventListener('click',function(){var w=$('wel'),b=$('enter');if(b.
  setTimeout(function(){TEAMS.forEach(function(t){if(!S.hid[t.id])$('bal-'+t.id).textContent='0'});w.classList.add('fade');kaChing();countUp()},1000);
  setTimeout(function(){w.className='wel off'},1600)});
 if(S.opened)$('wel').className='wel off';else{try{$('enter').focus()}catch(e){}}
+/* EXIT BANK: back to the entrance for the next visitor. Balances, history and log are NOT touched (only the "opened" flag), so scores stay until END GAME / RESET GAME. */
+$('exitbank').addEventListener('click',function(){
+ ['sdlg','dlg','logdlg'].forEach(function(id){var d=$(id);if(d)d.classList.remove('on')});
+ try{msg('')}catch(e){}
+ S.opened=false;save();
+ showDoor()});
+
 render();
 
 var podT=[],podI=[];
@@ -724,4 +732,13 @@ draw();window.addEventListener('resize',draw);
 })();
 </script>
 <!-- ===== END ADD-ON ===== -->
+<style>
+/* ---- EXIT BANK button ---- */
+.exitb{flex:none;width:100%;background:#ff4d6d;color:#fff;border:4px solid #2a1558;box-shadow:0 6px 0 #2a1558;font-size:clamp(20px,calc(4.2*var(--vh,1vh)),44px);letter-spacing:.14em;text-shadow:3px 3px 0 #2a1558;padding:clamp(8px,calc(1.4*var(--vh,1vh)),16px) 12px;line-height:1.1}
+.exitb:active{transform:translateY(6px);box-shadow:0 0 0 #2a1558}
+/* ---- home page: faded town, bank is the main focus ---- */
+#wel{background:linear-gradient(180deg,#e4f5ff 0%,#f1eeff 62%,#fdeef6 100%)}
+#wel .town{opacity:.4;filter:saturate(.7)}
+#wel .bank{filter:drop-shadow(0 8px 0 #2a155855) drop-shadow(0 0 2.2vh #ffffffcc) drop-shadow(0 0 6vh #ffffff88)}
+</style>
 </body></html>

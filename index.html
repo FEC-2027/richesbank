@@ -638,5 +638,86 @@ $('replay').addEventListener('click',play);
 $('close').addEventListener('click',function(){stopShow();killAudio();$('pod').classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){stopShow();$('pod').classList.remove('on');$('dlg').classList.remove('on');$('logdlg').classList.remove('on');closeSend()}});
 </script>
+<!-- ===== RICHES BANK ADD-ON: paste this whole block just above </body> ===== -->
+<style>
+/* bigger main bank */
+#wel .bwrap{top:calc(13*var(--vh,1vh))}
+#wel .bank{width:min(96vw,calc(116*var(--vh,1vh)));height:calc(58*var(--vh,1vh));filter:drop-shadow(0 8px 0 #2a155855)}
+#wel .eslot{top:calc(74*var(--vh,1vh))}
+#wel .crest{top:calc(5*var(--vh,1vh));width:calc(6.8*var(--vh,1vh));height:calc(6.8*var(--vh,1vh))}
+#wel .hrs{font-size:min(calc(3.1*var(--vh,1vh)),3.4vw)}
+#wel .cols i{width:24%}
+#wel .steps{position:relative}
+#wel .steps::after{content:'';position:absolute;left:41%;right:41%;top:0;bottom:0;background:#e5334f;border-left:4px solid #ffd93b;border-right:4px solid #ffd93b}
+.flag{position:absolute;top:0;width:4px;height:calc(10*var(--vh,1vh));background:#2a1558}
+.flag::after{content:'';position:absolute;left:4px;top:0;width:calc(6*var(--vh,1vh));height:calc(3.6*var(--vh,1vh));background:#e5334f;border:3px solid #2a1558}
+/* mall backdrop */
+#pod .town svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<script>
+(function(){
+var V='var(--vh,1vh)';
+function y(n){return 'calc('+n+'*'+V+')'}
+/* ---- entrance: no shops, ground moved down, flags on the bank ---- */
+var tw=document.getElementById('town');
+if(tw){
+  [].slice.call(tw.querySelectorAll('.sp')).forEach(function(e){
+    var w=e.style.width;
+    if(/\b40\b/.test(w))e.remove();                 /* the two brick shops */
+    else if(/\b18\b/.test(w)&&/43/.test(e.style.bottom)){e.style.bottom=y(27);e.style[e.style.left?'left':'right']='1vw'}
+    else if(/\b10\b/.test(w)){e.style.bottom=y(27);e.style.left='8vw'}
+  });
+  var sw=tw.querySelectorAll('.sw'),rd=tw.querySelector('.rd'),mh=tw.querySelector('.mh');
+  if(sw[0]){sw[0].style.top=y(69);sw[0].style.height=y(5)}
+  if(rd){rd.style.top=y(74);rd.style.height=y(9)}
+  if(sw[1]){sw[1].style.top=y(83);sw[1].style.height=y(3)}
+  if(mh)mh.remove();
+}
+var bank=document.getElementById('bankfront');
+if(bank)['6%','91%'].forEach(function(x){var f=document.createElement('i');f.className='flag';f.style.left=x;bank.appendChild(f)});
 
+/* ---- announcement + podium: retro shopping mall interior ---- */
+var pod=document.getElementById('pod'),town=pod&&pod.querySelector('.town');
+if(!town)return;
+var O='#2a1558',COL=['#e5334f','#2ba8ff','#2f9e57','#ff9a3c','#8a5cd6','#ff6fa5'];
+function R(x,y,w,h,f,s){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(s?' stroke="'+O+'" stroke-width="'+s+'"':'')+'/>'}
+function T(x,y,t,sz,f){return '<text x="'+x+'" y="'+y+'" font-family="Courier New,monospace" font-weight="900" font-size="'+sz+'" text-anchor="middle" fill="'+f+'">'+t+'</text>'}
+function shop(x,w,top,h,c,name){
+  var s=R(x+2,top,w-4,h,'#fff3c4',1.5)+R(x+5,top+2,w-10,9,c,1)+T(x+w/2,top+9,name,7,'#fff'),i;
+  for(i=0;i<w-8;i+=6)s+=R(x+4+i,top+13,Math.min(6,w-8-i),5,(i/6)%2?'#fff':c);
+  var gy=top+20,gh=h-20;
+  s+=R(x+5,gy,w-10,gh,'#9fe0ff',1.5)+R(x+8,gy+2,3,gh-5,'#ffffff');
+  for(i=0;i<3;i++){var bx=x+13+i*((w-28)/2),col=COL[(i+name.length)%6];
+    s+=R(bx,top+h-9,8,8,col,1)+R(bx+2,top+h-12,4,3,'none',1)}
+  return s}
+function plant(x){return R(x-5,142,10,9,'#c96a2b',1.5)+R(x-8,128,16,14,'#2e9d57',1.5)+R(x-4,122,8,7,'#69dc8c',1.5)}
+function draw(){
+  var W=Math.round(Math.max(120,Math.min(440,180*window.innerWidth/Math.max(1,window.innerHeight))));
+  var n=Math.max(2,Math.round(W/64)),w=W/n,i,j,s='';
+  s+=R(0,0,W,180,'#e2d8ff')+R(0,0,W,34,'#7fd6ff');
+  for(i=0;i<W;i+=24)s+=R(i,0,2,34,O)+'<path d="M'+(i+6)+' 26l10-20" stroke="#fff" stroke-width="3"/>';
+  s+=R(0,16,W,2,O)+R(0,33,W,5,'#ffd23f',1);
+  var UP=['FASHION','TOYS','BEAUTY','GAMES','GIFTS','MUSIC','SPORTS'],DN=['SHOES','BOOKS','SWEETS','CAFE','BAGS','FOOD','PETS'];
+  for(i=0;i<n;i++)s+=shop(i*w,w,42,38,COL[i%6],UP[i%7]);
+  s+=R(0,80,W,6,'#b896f0',1.5);
+  for(i=4;i<W;i+=9)s+=R(i,72,2,8,'#6b4fd6');
+  s+=R(0,70,W,3,'#ffd23f',1);
+  for(i=0;i<n;i++)s+=shop(i*w,w,90,42,COL[(i+2)%6],DN[i%7]);
+  for(i=1;i<n;i++)s+=R(i*w-3,38,6,94,'#fff8e0',1.5);
+  /* checkered floor */
+  var fy=132,hs=[6,8,9,11,14],tw2;
+  for(j=0;j<5;j++){tw2=18+j*5;var k=0;
+    for(i=-(tw2*12);i<W/2+tw2*12;i+=tw2,k++){var x=W/2+i;if(x<W&&x+tw2>0)s+=R(x,fy,tw2,hs[j],(k+j)%2?'#f4eed2':'#d9a9c9')}
+    fy+=hs[j]}
+  s+=R(0,131,W,2,O)+plant(12)+plant(W-12);
+  /* hanging sale banners and bunting */
+  [W*0.12,W*0.88].forEach(function(x){s+=R(x-1,34,2,16,O)+R(x-13,48,26,14,'#e5334f',1.5)+T(x,58,'SALE',9,'#fff')});
+  for(i=0;i<W;i+=12)s+='<path d="M'+i+' 36h10l-5 9z" fill="'+COL[(i/12)%6]+'" stroke="'+O+'"/>';
+  town.style.cssText='position:absolute;inset:0;overflow:hidden';
+  town.innerHTML='<svg viewBox="0 0 '+W+' 180" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">'+s+'</svg>';
+}
+draw();window.addEventListener('resize',draw);
+})();
+</script>
+<!-- ===== END ADD-ON ===== -->
 </body></html>

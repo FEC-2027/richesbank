@@ -787,4 +787,93 @@ try{if(window.ResizeObserver)new ResizeObserver(all).observe(document.body)}catc
 setTimeout(all,50);setTimeout(all,500);
 })();
 </script>
+<script>
+/* ---- new sound design: door open/close, KA-CHING cash register, big crowd applause + cheers ---- */
+(function(){
+function bus(A){if(A.__b)return A.__b;
+ var c=A.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;c.connect(A.destination);
+ var len=Math.floor(A.sampleRate*1.8),ir=A.createBuffer(2,len,A.sampleRate);
+ for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
+ var cv=A.createConvolver();cv.buffer=ir;var wg=A.createGain();wg.gain.value=0.6;cv.connect(wg);wg.connect(c);
+ var dry=A.createGain();dry.connect(c);
+ var nl=A.sampleRate*3,nb=A.createBuffer(1,nl,A.sampleRate),nd=nb.getChannelData(0);for(var k=0;k<nl;k++)nd[k]=Math.random()*2-1;
+ return(A.__b={dry:dry,wet:cv,noise:nb})}
+function out(A,node,wet,pan){var b=bus(A),n=node;
+ if(pan&&A.createStereoPanner){var p=A.createStereoPanner();p.pan.value=pan;node.connect(p);n=p}
+ n.connect(b.dry);if(wet){var g=A.createGain();g.gain.value=wet;n.connect(g);g.connect(b.wet)}}
+function nsrc(A,loop){var s=A.createBufferSource();s.buffer=bus(A).noise;s.loop=!!loop;return s}
+function osc(A,type,f0,f1,t,L,vol,wet,att){var o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);
+ if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+L);
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+(att||0.005));g.gain.exponentialRampToValueAtTime(0.0008,t+L);
+ o.connect(g);out(A,g,wet||0);o.start(t);o.stop(t+L+0.05)}
+function thunk(A,t,vol){osc(A,'sine',150,45,t,0.22,vol,0.15);var s=nsrc(A),f=A.createBiquadFilter(),g=A.createGain();f.type='lowpass';f.frequency.value=900;
+ g.gain.setValueAtTime(vol*0.8,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.09);s.connect(f);f.connect(g);out(A,g,0.2);s.start(t,Math.random()*2,0.12)}
+
+/* automatic door: dir 1 = opening (soft -> loud), -1 = closing (loud -> soft) */
+window.doorSound=function(dir){try{var A=audio();if(!A)return;var t=A.currentTime+0.02,L=dir>0?1.0:1.2;
+ var s=nsrc(A,true),f=A.createBiquadFilter(),g=A.createGain();f.type='bandpass';f.Q.value=1.2;
+ f.frequency.setValueAtTime(dir>0?300:1900,t);f.frequency.exponentialRampToValueAtTime(dir>0?1900:300,t+L);
+ if(dir>0){g.gain.setValueAtTime(0.01,t);g.gain.exponentialRampToValueAtTime(0.6,t+L*0.96);g.gain.linearRampToValueAtTime(0.0001,t+L+0.1)}
+ else{g.gain.setValueAtTime(0.6,t);g.gain.exponentialRampToValueAtTime(0.012,t+L);g.gain.linearRampToValueAtTime(0.0001,t+L+0.05)}
+ s.connect(f);f.connect(g);out(A,g,0.25);s.start(t);s.stop(t+L+0.2);
+ var o=A.createOscillator(),lp=A.createBiquadFilter(),og=A.createGain();o.type='sawtooth';lp.type='lowpass';lp.frequency.value=700;
+ o.frequency.setValueAtTime(dir>0?70:170,t);o.frequency.exponentialRampToValueAtTime(dir>0?170:60,t+L);
+ if(dir>0){og.gain.setValueAtTime(0.005,t);og.gain.exponentialRampToValueAtTime(0.16,t+L*0.96);og.gain.linearRampToValueAtTime(0.0001,t+L+0.1)}
+ else{og.gain.setValueAtTime(0.16,t);og.gain.exponentialRampToValueAtTime(0.004,t+L);og.gain.linearRampToValueAtTime(0.0001,t+L+0.05)}
+ o.connect(lp);lp.connect(og);out(A,og,0.1);o.start(t);o.stop(t+L+0.2);
+ /* little wheel clicks along the track */
+ for(var i=0;i<9;i++){var ct=t+(i/9)*L,v=dir>0?0.02+0.1*(i/9):0.1-0.09*(i/9);osc(A,'square',1700+Math.random()*500,0,t+(i/9)*L,0.02,v,0)}
+ if(dir>0){thunk(A,t+L*0.97,0.22);osc(A,'sine',1047,0,t+L,0.5,0.05,0.4)}      /* gentle bell as you step in */
+ else{thunk(A,t+L,0.12);osc(A,'square',2400,0,t+L+0.06,0.03,0.04,0)}           /* soft click shut */
+}catch(e){}};
+
+/* cash register KA-CHING */
+function reg(A,t,vol,hi){
+ var s=nsrc(A),f=A.createBiquadFilter(),g=A.createGain();f.type='highpass';f.frequency.value=1400;                        /* KA: key clack */
+ g.gain.setValueAtTime(0.5*vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);s.connect(f);f.connect(g);out(A,g,0.1);s.start(t,Math.random()*2,0.07);
+ osc(A,'sine',260,80,t,0.12,0.45*vol,0.05);
+ var d=nsrc(A),df=A.createBiquadFilter(),dg=A.createGain();df.type='bandpass';df.Q.value=2;df.frequency.setValueAtTime(500,t+0.07);df.frequency.exponentialRampToValueAtTime(1800,t+0.2);  /* drawer slide */
+ dg.gain.setValueAtTime(0.0001,t+0.07);dg.gain.linearRampToValueAtTime(0.16*vol,t+0.12);dg.gain.exponentialRampToValueAtTime(0.001,t+0.24);d.connect(df);df.connect(dg);out(A,dg,0.2);d.start(t+0.07,Math.random()*2,0.2);
+ var b=1568*(hi||1),ct=t+0.14;                                                                                         /* CHING: bell */
+ [[1,0.32,1.3],[2.76,0.17,0.8],[5.4,0.07,0.45],[0.5,0.18,1.5]].forEach(function(p){osc(A,'sine',b*p[0],0,ct,p[2],p[1]*vol,0.55)});
+ for(var i=0;i<6;i++)osc(A,'sine',3800+Math.random()*2800,0,ct+0.08+i*0.05+Math.random()*0.03,0.2,0.05*vol,0.4)}      /* coin sparkle */
+window.cashIn=function(){try{var A=audio();if(!A)return;reg(A,A.currentTime+0.01,1)}catch(e){}};
+window.kaChing=function(){try{var A=audio();if(!A)return;var t=A.currentTime+0.02;reg(A,t,1.15);reg(A,t+0.42,1.0,1.26)}catch(e){}};
+
+/* crowd: hand claps + whoops + whistles in a hall */
+function voice(A,t,L,vol,hz,v,pan){var o=A.createOscillator(),g=A.createGain(),F=[[550,950],[800,1250],[430,780]][v%3];
+ o.type='sawtooth';o.frequency.setValueAtTime(hz*0.8,t);o.frequency.exponentialRampToValueAtTime(hz*1.25,t+L*0.45);o.frequency.exponentialRampToValueAtTime(hz*1.1,t+L);
+ var lf=A.createOscillator(),lg=A.createGain();lf.frequency.value=5.5+Math.random()*2;lg.gain.value=hz*0.02;lf.connect(lg);lg.connect(o.frequency);lf.start(t);lf.stop(t+L+0.05);
+ F.forEach(function(fr,i){var bp=A.createBiquadFilter(),fg=A.createGain();bp.type='bandpass';bp.frequency.value=fr*(0.95+Math.random()*0.1);bp.Q.value=6;fg.gain.value=i?0.6:1;o.connect(bp);bp.connect(fg);fg.connect(g)});
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.12);g.gain.setValueAtTime(vol,t+L*0.55);g.gain.exponentialRampToValueAtTime(0.001,t+L);
+ out(A,g,0.5,pan);o.start(t);o.stop(t+L+0.05)}
+function whistle(A,t,vol){var o=A.createOscillator(),g=A.createGain(),lf=A.createOscillator(),lg=A.createGain(),L=0.8+Math.random()*0.4,b=2300+Math.random()*700;
+ o.type='sine';o.frequency.setValueAtTime(b,t);o.frequency.linearRampToValueAtTime(b*1.35,t+L*0.4);o.frequency.linearRampToValueAtTime(b*1.2,t+L);
+ lf.frequency.value=7;lg.gain.value=40;lf.connect(lg);lg.connect(o.frequency);lf.start(t);lf.stop(t+L+0.05);
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.05);g.gain.setValueAtTime(vol,t+L*0.7);g.gain.exponentialRampToValueAtTime(0.001,t+L);out(A,g,0.5,Math.random()*1.6-0.8);o.start(t);o.stop(t+L+0.05)}
+function claps(A,t0,sec,vol,dens){var n=Math.floor(sec*dens);
+ for(var i=0;i<n;i++){var tt=Math.random()*sec,env=Math.min(1,tt/0.8)*Math.min(1,(sec-tt)/1.0);if(env<=0.02)continue;
+  var s=nsrc(A),f=A.createBiquadFilter(),g=A.createGain();f.type='bandpass';f.frequency.value=900+Math.random()*2600;f.Q.value=0.6+Math.random()*1.2;
+  var pk=vol*0.42*env*(0.35+Math.random()*0.65),T=t0+tt;g.gain.setValueAtTime(pk,T);g.gain.exponentialRampToValueAtTime(0.001,T+0.035+Math.random()*0.03);
+  s.connect(f);f.connect(g);out(A,g,0.4,Math.random()*1.8-0.9);s.start(T,Math.random()*2.5,0.1)}}
+function crowdBed(A,t0,sec,vol){var s=nsrc(A,true),f=A.createBiquadFilter(),g=A.createGain();f.type='bandpass';f.frequency.value=1700;f.Q.value=0.4;
+ g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(0.09*vol,t0+Math.min(1,sec*0.3));g.gain.setValueAtTime(0.09*vol,t0+Math.max(0.1,sec-1.2));g.gain.linearRampToValueAtTime(0.0001,t0+sec);
+ s.connect(f);f.connect(g);out(A,g,0.3);s.start(t0);s.stop(t0+sec+0.1)}
+function cheers(A,t0,sec,vol,count){for(var i=0;i<count;i++){var tt=t0+0.2+Math.random()*Math.max(0.2,sec-1.1),hz=[190,230,280,330,400][Math.floor(Math.random()*5)];
+  voice(A,tt,0.55+Math.random()*0.6,vol*(0.05+Math.random()*0.05),hz,Math.floor(Math.random()*3),Math.random()*1.6-0.8)}}
+window.applause=function(sec,vol){try{var A=audio();if(!A||sec<=0)return;vol=(vol||1)*1.7;var t0=A.currentTime+0.02;
+ crowdBed(A,t0,sec,vol);claps(A,t0,sec,vol,85);cheers(A,t0,sec,vol,Math.max(2,Math.round(sec*1.6)));
+ if(sec>2.5){whistle(A,t0+sec*0.3,0.05*vol);whistle(A,t0+sec*0.55,0.04*vol)}}catch(e){}};
+var _tadah=window.tadah;
+window.tadah=function(){try{_tadah()}catch(e){}try{var A=audio();if(!A)return;var t=A.currentTime+0.3;
+ cheers(A,t,1.8,1.7,9);whistle(A,t+0.1,0.07);whistle(A,t+0.35,0.06);crowdBed(A,t,2.2,1.2);claps(A,t,1.6,1.1,70);
+ var s=nsrc(A),f=A.createBiquadFilter(),g=A.createGain();f.type='lowpass';f.frequency.value=3500;g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);s.connect(f);f.connect(g);out(A,g,0.4);s.start(t,0,0.2);
+ [1047,1319,1568,2093].forEach(function(hz,i){osc(A,'triangle',hz,0,t+0.02+i*0.03,1.2,0.09,0.5)})}catch(e){}};
+
+/* door sounds on the buttons (these run after the existing handlers) */
+var en=document.getElementById('enter'),ex=document.getElementById('exitbank');
+if(en)en.addEventListener('click',function(){window.doorSound(1)});
+if(ex)ex.addEventListener('click',function(){window.doorSound(-1)});
+})();
+</script>
 </body></html>

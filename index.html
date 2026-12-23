@@ -755,4 +755,36 @@ var M=['.......OO.......','......OBBO......','.....OBBBBO.....','....OBBBBBBO...
 var P={O:'#3a3128',B:'#66c7ff',L:'#c9ecc4',d:'#8cc48f',c:'#9fd29b',s:'#2f7d3a'};
 var st=document.createElement('style');st.textContent=':root{--sendicon:'+px(M,P)+'}';document.head.appendChild(st)})();
 </script>
+<style>
+/* ---- auto-fit: balance boxes are taller and the number always fits its box ---- */
+.exitb{font-size:clamp(16px,calc(3*var(--vh,1vh)),30px);padding:clamp(4px,calc(.8*var(--vh,1vh)),10px) 12px;border-width:3px;box-shadow:0 4px 0 #2a1558;text-shadow:2px 2px 0 #2a1558}
+.exitb:active{transform:translateY(4px)}
+.balrow{min-height:clamp(40px,calc(7.5*var(--vh,1vh)),80px)}
+.bal{contain:size;line-height:1;overflow:hidden;white-space:nowrap}
+.ctl{height:clamp(32px,calc(6.2*var(--vh,1vh)),52px)}
+.banner{height:clamp(36px,calc(8.6*var(--vh,1vh)),90px)}
+</style>
+<script>
+(function(){
+var cv=document.createElement('canvas').getContext('2d');
+function fit(el){try{
+  var h=el.clientHeight,w=el.clientWidth;if(!h||!w)return;
+  var cs=getComputedStyle(el),pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+8,
+      bd=parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),
+      avail=w-pad-bd,txt=el.textContent||'0',n=txt.length;
+  var fs=Math.floor((h-bd)*0.66);cv.font='900 100px '+cs.fontFamily;
+  var per=cv.measureText(txt).width/100;            // width per 1px of font
+  var need=per*fs+n*Math.max(1,fs*0.04);
+  if(need>avail)fs=Math.floor(fs*avail/need);
+  fs=Math.max(10,fs);
+  if(el.__fs!==fs){el.__fs=fs;el.style.fontSize=fs+'px';el.style.letterSpacing=Math.max(1,Math.round(fs*0.04))+'px'}
+}catch(e){}}
+var q=0;function all(){cancelAnimationFrame(q);q=requestAnimationFrame(function(){document.querySelectorAll('.bal').forEach(fit)})}
+window.addEventListener('resize',all);window.addEventListener('orientationchange',function(){setTimeout(all,250)});
+document.addEventListener('fullscreenchange',function(){setTimeout(all,200)});
+try{new MutationObserver(all).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
+try{if(window.ResizeObserver)new ResizeObserver(all).observe(document.body)}catch(e){}
+setTimeout(all,50);setTimeout(all,500);
+})();
+</script>
 </body></html>
